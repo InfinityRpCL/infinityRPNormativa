@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinity Role Play — Normativa Oficial | GTA V FiveM</title>
+  <meta name="description" content="Portal oficial de normativas de Infinity Role Play (GTA V FiveM). Reglas generales, conceptos de rol, normativa ilegal, policial, robos, secuestros, sanciones y comandos." />
+  <meta name="theme-color" content="#05060a" />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="#bienvenida" class="brand" data-nav="bienvenida">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo.jpg" alt="Logo Infinity Role Play" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">INFINITY <span class="accent">ROLE PLAY</span></span>
+          <span class="brand-subtitle">
+            <span class="status-dot" aria-hidden="true"></span>
+            Normativa Oficial · FiveM
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <button id="search-trigger" class="search-trigger" type="button" aria-label="Buscar en toda la normativa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Buscar reglas, siglas, robos, comandos...</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <button id="compact-toggle" class="icon-btn-labeled" type="button" title="Alternar vista compacta" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+        <span class="hide-md">Compacto</span>
+      </button>
+      <button id="view-all-btn" class="pill-btn" type="button" title="Ver índice completo de normativas">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        <span class="hide-sm">Índice General</span>
+      </button>
+    </div>
+
+    <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- Main 3-Column Documentation Layout -->
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Categorías de normativa">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Reglamento</span>
+        <span id="total-sections-badge" class="badge-count">23 secciones</span>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-brand-mini">
+          <img src="assets/logo.jpg" alt="" aria-hidden="true" />
+          <div>
+            <strong>INFINITY ROLE PLAY</strong>
+            <span>Una ciudad, infinitas historias</span>
+          </div>
+        </div>
+        <p class="muted">El desconocimiento de la normativa no exime de su cumplimiento.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div id="content-container" class="content-container"></div>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside id="toc-sidebar" class="toc-sidebar" aria-label="En esta página">
+      <div class="toc-inner">
+        <div class="toc-title">En esta sección</div>
+        <nav id="toc-nav" class="toc-nav"></nav>
+        <div class="toc-actions">
+          <button id="toc-top-btn" class="toc-action-btn" type="button">↑ Volver arriba</button>
+          <button id="print-btn" class="toc-action-btn" type="button">⎙ Imprimir / PDF</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Buscador de normativa" hidden>
+    <div class="search-modal-backdrop" id="search-modal-backdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" type="search" placeholder="Buscar regla, sigla o comando (ej. Metagaming, Zona Roja, Fleeca, /entorno, CK)..." autocomplete="off" />
+        <button id="search-close" class="kbd-btn" type="button">ESC</button>
+      </div>
+      <div id="search-quick-tags" class="search-quick-tags"></div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir regla</span>
+        <span><kbd>ESC</kbd> cerrar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Data Registry & Modules -->
+  <script>
+    window.INFINITY_DATA = {
+      categories: [],
+      sections: []
+    };
+  </script>
+  <script defer src="data/general.js"></script>
+  <script defer src="data/ilegal.js"></script>
+  <script defer src="data/legal.js"></script>
+  <script defer src="data/conducta.js"></script>
+  <script defer src="data/comunidad.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

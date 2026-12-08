@@ -3,6 +3,10 @@
   const STAFF_HASH_KEY = 'infinity_staff_code_hash';
   const STAFF_SESSION_KEY = 'infinity_staff_unlocked';
   const GITHUB_CFG_KEY = 'infinity_staff_github';
+  const DEFAULT_GH_REPO = 'InfinityRpCL/infinityRPNormativa';
+  const DEFAULT_GH_BRANCH = 'main';
+  const GH_DATA_PATH = 'data/normativa-custom.json';
+  const PENDING_KEY = 'infinity_normativa_pending';
   // Hash por defecto del código: INFINITY2026
   const DEFAULT_CODE_HASH = '25aaf0e2783f031e';
 
@@ -89,6 +93,96 @@
       STAFF_STORAGE_KEY,
       JSON.stringify({ categories: data.categories, sections: data.sections })
     );
+    localStorage.setItem(PENDING_KEY, '1');
+    scheduleAutoPublish();
+  }
+
+  /* ---------------- GitHub auto-publish ---------------- */
+  function getGitHubConfig() {
+    let cfg = {};
+    try {
+      cfg = JSON.parse(localStorage.getItem(GITHUB_CFG_KEY) || '{}');
+    } catch (_) {}
+    return {
+      repo: cfg.repo || DEFAULT_GH_REPO,
+      branch: cfg.branch || DEFAULT_GH_BRANCH,
+      token: cfg.token || '',
+      auto: cfg.auto !== false
+    };
+  }
+
+  function getExportJson() {
+    const data = getAppData();
+    return JSON.stringify({ categories: data.categories, sections: data.sections }, null, 2);
+  }
+
+  // Sube data/normativa-custom.json al repositorio (crea un commit).
+  async function publishToGitHub(cfg) {
+    const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${GH_DATA_PATH}`;
+    const headers = {
+      Authorization: `Bearer ${cfg.token}`,
+      Accept: 'application/vnd.github+json'
+    };
+    const contentB64 = btoa(unescape(encodeURIComponent(getExportJson())));
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let sha;
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, {
+        headers,
+        cache: 'no-store'
+      });
+      if (getRes.ok) {
+        sha = (await getRes.json()).sha;
+      } else if (getRes.status !== 404) {
+        const err = await getRes.json().catch(() => ({}));
+        throw new Error(err.message || `Error HTTP ${getRes.status}`);
+      }
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: 'Actualizar normativa desde Panel Staff',
+          content: contentB64,
+          branch: cfg.branch,
+          ...(sha ? { sha } : {})
+        })
+      });
+      if (putRes.ok) {
+        localStorage.removeItem(PENDING_KEY);
+        return;
+      }
+      // 409/422: otro cambio se subió a la vez; se reintenta con el sha nuevo.
+      if ((putRes.status === 409 || putRes.status === 422) && attempt === 0) continue;
+      const err = await putRes.json().catch(() => ({}));
+      throw new Error(err.message || `Error HTTP ${putRes.status}`);
+    }
+  }
+
+  let autoPublishTimer = null;
+  let publishChain = Promise.resolve();
+
+  function runPublish(cfg) {
+    publishChain = publishChain
+      .catch(() => {})
+      .then(() => publishToGitHub(cfg));
+    return publishChain;
+  }
+
+  function scheduleAutoPublish() {
+    const cfg = getGitHubConfig();
+    if (!cfg.auto) return;
+    if (!cfg.token) {
+      toast('Guardado solo en este navegador. Configura GitHub en "Publicar" para que se suba solo.');
+      return;
+    }
+    clearTimeout(autoPublishTimer);
+    autoPublishTimer = setTimeout(() => {
+      toast('Subiendo cambios a GitHub...');
+      runPublish(cfg)
+        .then(() => toast('✅ Cambios subidos a GitHub. Visibles para todos en 1-2 minutos.'))
+        .catch((err) => toast(`❌ No se pudo subir a GitHub: ${err.message}`));
+    }, 1200);
   }
 
   function getAppData() {
@@ -602,11 +696,7 @@
   /* ---------------- Tab 3: Publish & Backup ---------------- */
   function renderPublishTab() {
     staffPanelTitle.textContent = 'Publicar Cambios para Todos';
-    const hasLocal = Boolean(localStorage.getItem(STAFF_STORAGE_KEY));
-    let ghCfg = {};
-    try {
-      ghCfg = JSON.parse(localStorage.getItem(GITHUB_CFG_KEY) || '{}');
-    } catch (_) {}
+    const ghCfg = getGitHubConfig();
 
     staffPanelBody.innerHTML = `
       <div class="staff-publish-card">
@@ -621,28 +711,32 @@
       </div>
 
       <div class="staff-publish-card">
-        <h3>2. Publicar directo a GitHub (1 clic)</h3>
+        <h3>2. Subida automática a GitHub</h3>
         <p class="staff-help">
-          Si tu web está alojada en GitHub Pages, Netlify o Vercel conectado a GitHub, configura esto una vez para publicar los cambios a todos sin salir de la página.
+          Configura esto <strong>una vez por navegador</strong>. Desde entonces, cada vez que guardes, edites, borres o reordenes algo, los cambios se suben solos al repositorio y todos los ven en la web en 1-2 minutos.
         </p>
         <form id="pub-github-form" class="staff-form">
           <div class="staff-grid-2">
             <label class="staff-field">
               <span>Repositorio (usuario/repo)</span>
-              <input id="gh-repo" type="text" placeholder="miusuario/infinity-rp-normativa" value="${escapeHtml(ghCfg.repo || '')}" />
+              <input id="gh-repo" type="text" placeholder="${DEFAULT_GH_REPO}" value="${escapeHtml(ghCfg.repo)}" />
             </label>
             <label class="staff-field">
               <span>Rama (branch)</span>
-              <input id="gh-branch" type="text" placeholder="main" value="${escapeHtml(ghCfg.branch || 'main')}" />
+              <input id="gh-branch" type="text" placeholder="main" value="${escapeHtml(ghCfg.branch)}" />
             </label>
           </div>
           <label class="staff-field">
             <span>GitHub Personal Access Token (permiso Contents: Read & Write)</span>
-            <input id="gh-token" type="password" placeholder="ghp_... o github_pat_..." value="${escapeHtml(ghCfg.token || '')}" />
+            <input id="gh-token" type="password" placeholder="ghp_... o github_pat_..." value="${escapeHtml(ghCfg.token)}" />
+          </label>
+          <label class="staff-field" style="flex-direction:row;align-items:center;gap:8px;">
+            <input id="gh-auto" type="checkbox" ${ghCfg.auto ? 'checked' : ''} style="width:auto;" />
+            <span>Subir automáticamente a GitHub al guardar</span>
           </label>
           <div class="staff-form-actions">
             <span id="gh-status" class="staff-help" style="margin:0;"></span>
-            <button type="submit" class="staff-btn-primary">🚀 Publicar en GitHub ahora</button>
+            <button type="submit" class="staff-btn-primary">💾 Guardar configuración y publicar ahora</button>
           </div>
         </form>
       </div>
@@ -654,17 +748,12 @@
             📂 Importar JSON
             <input id="pub-import-file" type="file" accept=".json,application/json" hidden />
           </label>
-          <button type="button" id="pub-reset-btn" class="staff-btn-danger-ghost" ${hasLocal ? '' : 'disabled'}>
+          <button type="button" id="pub-reset-btn" class="staff-btn-danger-ghost">
             ↩️ Restaurar normativa original
           </button>
         </div>
       </div>
     `;
-
-    function getExportJson() {
-      const data = getAppData();
-      return JSON.stringify({ categories: data.categories, sections: data.sections }, null, 2);
-    }
 
     document.getElementById('pub-download-json').addEventListener('click', () => {
       const blob = new Blob([getExportJson()], { type: 'application/json;charset=utf-8' });
@@ -706,10 +795,10 @@
     });
 
     document.getElementById('pub-reset-btn').addEventListener('click', () => {
-      if (!confirm('¿Restaurar la normativa original y descartar los cambios guardados en este navegador?')) return;
-      localStorage.removeItem(STAFF_STORAGE_KEY);
+      if (!confirm('¿Restaurar la normativa original? Si la subida automática está activa, también se publicará para todos.')) return;
       const orig = window.INFINITY_APP.getOriginalData();
       window.INFINITY_APP.applyCustomData(orig);
+      saveToLocal();
       window.INFINITY_APP.refresh();
       toast('Normativa restaurada al original');
       renderPublishTab();
@@ -717,51 +806,26 @@
 
     document.getElementById('pub-github-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const repo = document.getElementById('gh-repo').value.trim();
-      const branch = document.getElementById('gh-branch').value.trim() || 'main';
+      const repo = document.getElementById('gh-repo').value.trim() || DEFAULT_GH_REPO;
+      const branch = document.getElementById('gh-branch').value.trim() || DEFAULT_GH_BRANCH;
       const token = document.getElementById('gh-token').value.trim();
+      const auto = document.getElementById('gh-auto').checked;
       const statusEl = document.getElementById('gh-status');
 
-      if (!repo || !token) {
-        statusEl.textContent = 'Completa repositorio y token.';
+      if (!token) {
+        statusEl.textContent = 'Falta el token de GitHub.';
         return;
       }
 
-      localStorage.setItem(GITHUB_CFG_KEY, JSON.stringify({ repo, branch, token }));
+      const cfg = { repo, branch, token, auto };
+      localStorage.setItem(GITHUB_CFG_KEY, JSON.stringify(cfg));
       statusEl.textContent = 'Publicando en GitHub...';
 
-      const apiUrl = `https://api.github.com/repos/${repo}/contents/data/normativa-custom.json`;
       try {
-        let sha = undefined;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-        });
-        if (getRes.ok) {
-          const existing = await getRes.json();
-          sha = existing.sha;
-        }
-
-        const contentB64 = btoa(unescape(encodeURIComponent(getExportJson())));
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: 'Actualizar normativa desde Panel Staff',
-            content: contentB64,
-            branch,
-            ...(sha ? { sha } : {})
-          })
-        });
-
-        if (!putRes.ok) {
-          const err = await putRes.json().catch(() => ({}));
-          throw new Error(err.message || `Error HTTP ${putRes.status}`);
-        }
-        statusEl.textContent = '✅ ¡Publicado! En 1 minuto será visible para todos.';
+        await runPublish(cfg);
+        statusEl.textContent = auto
+          ? '✅ ¡Listo! Publicado, y a partir de ahora cada cambio se sube solo.'
+          : '✅ ¡Publicado! En 1-2 minutos será visible para todos.';
         toast('Normativa publicada en GitHub');
       } catch (err) {
         statusEl.textContent = `❌ Error: ${err.message}`;

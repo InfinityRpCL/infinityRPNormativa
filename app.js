@@ -905,11 +905,15 @@
 
   handleHash();
 
-  if (!localStorage.getItem('infinity_normativa_custom')) {
+  // Carga la normativa publicada. Si este navegador no tiene cambios sin subir
+  // (pendientes), la versión publicada reemplaza la copia local para no pisar
+  // lo que haya subido otro miembro del staff.
+  if (localStorage.getItem('infinity_normativa_pending') !== '1') {
     fetch('data/normativa-custom.json', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((remote) => {
         if (remote && applyCustomData(remote)) {
+          localStorage.removeItem('infinity_normativa_custom');
           refresh();
         }
       })

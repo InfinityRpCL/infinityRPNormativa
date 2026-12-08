@@ -45,6 +45,10 @@
     </div>
 
     <div class="topbar-right">
+      <button id="staff-toggle-btn" class="icon-btn-labeled staff-trigger-btn" type="button" title="Acceso Staff para editar normativa" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span class="hide-md" id="staff-btn-label">Staff</span>
+      </button>
       <button id="compact-toggle" class="icon-btn-labeled" type="button" title="Alternar vista compacta" aria-pressed="false">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
         <span class="hide-md">Compacto</span>
@@ -118,6 +122,58 @@
     </div>
   </div>
 
+  <!-- Staff Auth Modal -->
+  <div id="staff-auth-modal" class="staff-modal" role="dialog" aria-modal="true" aria-label="Acceso de Staff" hidden>
+    <div class="staff-modal-backdrop" data-close-staff-auth></div>
+    <div class="staff-dialog staff-dialog-sm">
+      <div class="staff-dialog-header">
+        <div>
+          <span class="staff-badge">🛡️ MODO STAFF</span>
+          <h2>Acceso de Edición</h2>
+        </div>
+        <button type="button" class="kbd-btn" data-close-staff-auth>ESC</button>
+      </div>
+      <form id="staff-auth-form" class="staff-form">
+        <p class="staff-help">Ingresa el código de autorización de Staff para habilitar la edición de reglas, creación de secciones y el panel de publicación.</p>
+        <label class="staff-field">
+          <span>Código de Staff</span>
+          <input id="staff-code-input" type="password" placeholder="Ingresa el código secreto..." autocomplete="off" required />
+        </label>
+        <div id="staff-auth-error" class="staff-error" hidden>Código incorrecto. Verifica e intenta nuevamente.</div>
+        <div class="staff-form-actions">
+          <button type="button" class="staff-btn-secondary" data-close-staff-auth>Cancelar</button>
+          <button type="submit" class="staff-btn-primary">Desbloquear Edición</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Staff Panel / Editor Modal -->
+  <div id="staff-panel-modal" class="staff-modal" role="dialog" aria-modal="true" aria-label="Panel de Edición Staff" hidden>
+    <div class="staff-modal-backdrop" data-close-staff-panel></div>
+    <div class="staff-dialog staff-dialog-lg">
+      <div class="staff-dialog-header">
+        <div>
+          <span class="staff-badge">🛡️ PANEL DE STAFF</span>
+          <h2 id="staff-panel-title">Gestor de Normativa</h2>
+        </div>
+        <div class="staff-header-actions">
+          <button type="button" id="staff-logout-btn" class="staff-btn-danger-ghost" title="Cerrar modo edición">Cerrar sesión Staff</button>
+          <button type="button" class="kbd-btn" data-close-staff-panel>ESC</button>
+        </div>
+      </div>
+
+      <div class="staff-tabs" role="tablist">
+        <button type="button" class="staff-tab active" data-staff-tab="editor">✏️ Editor</button>
+        <button type="button" class="staff-tab" data-staff-tab="sections">📁 Secciones</button>
+        <button type="button" class="staff-tab" data-staff-tab="publish">🚀 Publicar y Respaldo</button>
+        <button type="button" class="staff-tab" data-staff-tab="security">🔑 Código Staff</button>
+      </div>
+
+      <div id="staff-panel-body" class="staff-panel-body"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -138,5 +194,6 @@
   <script defer src="data/conducta.js"></script>
   <script defer src="data/comunidad.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="staff.js"></script>
 </body>
 </html>

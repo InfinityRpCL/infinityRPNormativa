@@ -27,7 +27,7 @@
           num: '2',
           title: 'Enfrentamientos y Vestimenta',
           paragraphs: [
-            'Los enfrentamientos están limitados a un máximo de dos bandas. Una tercera no puede intervenir, salvo la excepción de integrantes de distintas bandas atacados juntos dentro del mismo vehículo o rol, quienes podrán solicitar apoyo a sus organizaciones.',
+            'Los enfrentamientos están limitados a un máximo de dos bandas (salvo en Zona Roja, ver Zonas Rojas, regla 4). Una tercera no puede intervenir, salvo la excepción de integrantes de distintas bandas atacados juntos dentro del mismo vehículo o rol, quienes podrán solicitar apoyo a sus organizaciones.',
             'Las personas que no pertenezcan a una organización solo podrán robar de a dos y no deben utilizar vestimenta del mismo color. Los accesorios relacionados con armas en la vestimenta serán considerados ilegales y podrán motivar una detención.'
           ]
         },
@@ -137,6 +137,35 @@
               type: 'important',
               title: 'Importante',
               paragraphs: ['Estar dentro de la Zona Roja no autoriza el antirol, el uso de bugs ni el incumplimiento de las demás normas del servidor.']
+            }
+          ]
+        },
+        {
+          id: 'zr-4',
+          num: '4',
+          title: 'Enfrentamientos en Zona Roja (ZR)',
+          paragraphs: [
+            'En Zona Roja, los enfrentamientos entre bandas no tienen un límite de participantes ni de organizaciones involucradas. Si una banda inicia un enfrentamiento, otra organización puede intervenir y generar un conflicto entre ambas. Asimismo, se permite solicitar y recibir refuerzos durante el desarrollo del enfrentamiento.',
+            'También se permite el ingreso de una tercera organización (OD) a la ZR, siempre y cuando LSPD/SHERIFF no haya ingresado a intervenir en la situación.'
+          ],
+          subsections: [
+            {
+              title: 'Cierre del perímetro por LSPD/SHERIFF',
+              bullets: [
+                'Una vez que LSPD/SHERIFF anuncie oficialmente su ingreso a la zona mediante el anuncio correspondiente, el perímetro quedará automáticamente cerrado.',
+                'Desde ese momento, queda prohibido el ingreso de terceros al perímetro y se deberá respetar la intervención policial.',
+                'El cierre del perímetro solo será válido si LSPD/SHERIFF realiza el anuncio correspondiente.'
+              ]
+            }
+          ],
+          callouts: [
+            {
+              type: 'danger',
+              title: 'Importante — PK',
+              paragraphs: [
+                'Todo jugador que resulte abatido y reaparezca deberá respetar obligatoriamente su PK, por lo que no podrá regresar al enfrentamiento ni reincorporarse al rol en curso, aunque su organización continúe participando.',
+                'La intervención de otras bandas y la llegada de refuerzos no eximen a ningún jugador de respetar las normas de PK.'
+              ]
             }
           ]
         }
@@ -280,6 +309,25 @@
               paragraphs: ['Oficiales: Pueden llegar máximo 3 oficiales para respetar el +1.']
             }
           ]
+        },
+        {
+          id: 'robos-9',
+          num: '9',
+          title: 'Refuerzos en Robos Establecidos',
+          bullets: [
+            'Una vez transcurridos 10 minutos desde el inicio del rol, se permitirá solicitar refuerzos en robos establecidos.',
+            'LSPD/SHERIFF podrá ingresar con un máximo de 2 oficiales de refuerzo.',
+            'La organización delictual podrá solicitar la misma cantidad de refuerzos, es decir, un máximo de 2 integrantes adicionales.',
+            'Al +1 se le podrá realizar el cateo de armamento correspondiente.',
+            'Si ingresan 2 oficiales de refuerzo, se podrá catear el armamento de ambos, adicionalmente al +1.'
+          ],
+          callouts: [
+            {
+              type: 'important',
+              title: 'Importante',
+              paragraphs: ['La cantidad de refuerzos debe mantenerse equilibrada entre ambas partes, respetando el límite establecido.']
+            }
+          ]
         }
       ]
     },
@@ -388,10 +436,36 @@
           id: 'sn-4',
           num: '4',
           title: 'Acuerdos en Robos Establecidos',
-          bullets: [
-            'Salida libre: la salida del establecimiento será limpia y sin daño personal, pero la policía podrá dañar vehículos, colocar pinchos o disparar al vehículo si se rompen causales.',
-            'Huida limpia: la policía puede interrumpir la salida, pero no dañar el vehículo ni colocar obstáculos, salvo que se rompan causales.',
-            'Segundos para escapar: se negocian hasta un máximo de 5 segundos. No se puede negociar que la policía no ingrese por una puerta alegando que existen bombas.'
+          paragraphs: ['Normativa de negociaciones y escapes.'],
+          subsections: [
+            {
+              title: 'Salida limpia',
+              paragraphs: [
+                'La policía permitirá que los delincuentes abandonen el establecimiento sin causarles daño personal. Una vez que hayan superado los 150 metros fuera del perímetro del establecimiento, la policía podrá intervenir e interrumpir la huida mediante obstáculos, barreras y pinchos.',
+                'Los disparos contra el vehículo estarán permitidos únicamente cuando se hayan roto las 3 causales establecidas durante la negociación.'
+              ]
+            },
+            {
+              title: 'Huida libre',
+              paragraphs: [
+                'La policía permitirá que los delincuentes abandonen el establecimiento sin intervenir directamente contra su vehículo dentro de un radio de 5 metros desde la salida del establecimiento.',
+                'Una vez que el vehículo haya superado los 5 metros, la policía podrá intervenir para detener o dificultar la huida mediante la colocación de pinchos, barreras, obstáculos u otros elementos permitidos.'
+              ]
+            },
+            {
+              title: 'Segundos para escapar',
+              paragraphs: [
+                'Se podrá negociar un máximo de 5 segundos de ventaja antes de la intervención policial.',
+                'Está prohibido exigir que la policía no ingrese por determinadas puertas o accesos bajo el argumento de la existencia de bombas o explosivos.'
+              ]
+            }
+          ],
+          callouts: [
+            {
+              type: 'important',
+              title: 'Importante',
+              paragraphs: ['Las condiciones acordadas durante la negociación deberán ser respetadas por ambas partes.']
+            }
           ]
         },
         {

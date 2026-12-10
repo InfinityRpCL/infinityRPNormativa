@@ -398,7 +398,7 @@
           title: 'Rehenes y Secuestro de Oficiales',
           paragraphs: [
             'El rehén ficticio solo está permitido en los robos 24/7 y Fleeca. Puede interpretarse al vendedor de la tienda o al cajero del banco como rehén NPC.',
-            'El secuestro de oficiales de LSPD/SHERIFF está limitado a 2 veces por semana y solo puede realizarlo una mafia o Cartel. Se requieren al menos 10 policías en servicio, incluyendo a los secuestrados. Los delincuentes no pueden superar la cantidad de oficiales disponibles.',
+            'El secuestro de oficiales de LSPD/SHERIFF está limitado a 2 veces por semana y solo puede realizarlo una mafia o Cartel. Se requiere un mínimo de 6 policías disponibles, incluyendo a los secuestrados. Los delincuentes no pueden superar la cantidad de oficiales disponibles.',
             'Cuando se realice un secuestro de oficiales, deberá acudir la malla policial completa; no existe un límite de solo 2 oficiales adicionales.'
           ]
         },

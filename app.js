@@ -896,10 +896,14 @@
   };
 
   /* ---------------- Boot ---------------- */
+  // La copia local solo se usa si tiene cambios sin publicar; si no, se
+  // descarta para mostrar siempre la normativa publicada más reciente.
   try {
     const savedCustom = localStorage.getItem('infinity_normativa_custom');
-    if (savedCustom) {
+    if (savedCustom && localStorage.getItem('infinity_normativa_pending') === '1') {
       applyCustomData(JSON.parse(savedCustom));
+    } else if (savedCustom) {
+      localStorage.removeItem('infinity_normativa_custom');
     }
   } catch (_) {}
 

@@ -5,6 +5,16 @@
 
   const ORIGINAL_DATA = JSON.parse(JSON.stringify({ categories, sections }));
 
+  // Huella de la normativa publicada en data/*.js. Si cambia, las copias
+  // locales hechas sobre una versión anterior quedan obsoletas.
+  const BASE_VERSION = (function (str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 16777619) >>> 0;
+    }
+    return h.toString(16);
+  })(JSON.stringify(ORIGINAL_DATA));
+
   function applyCustomData(custom) {
     if (!custom || !Array.isArray(custom.sections)) return false;
     if (Array.isArray(custom.categories)) {
@@ -892,7 +902,8 @@
     applyCustomData,
     getCurrentSectionId: () => currentSectionId,
     getOriginalData: () => JSON.parse(JSON.stringify(ORIGINAL_DATA)),
-    getData: () => data
+    getData: () => data,
+    getBaseVersion: () => BASE_VERSION
   };
 
   /* ---------------- Boot ---------------- */
@@ -900,10 +911,13 @@
   // descarta para mostrar siempre la normativa publicada más reciente.
   try {
     const savedCustom = localStorage.getItem('infinity_normativa_custom');
-    if (savedCustom && localStorage.getItem('infinity_normativa_pending') === '1') {
+    const isPending = localStorage.getItem('infinity_normativa_pending') === '1';
+    const sameBase = localStorage.getItem('infinity_normativa_base') === BASE_VERSION;
+    if (savedCustom && isPending && sameBase) {
       applyCustomData(JSON.parse(savedCustom));
     } else if (savedCustom) {
       localStorage.removeItem('infinity_normativa_custom');
+      localStorage.removeItem('infinity_normativa_pending');
     }
   } catch (_) {}
 

@@ -94,6 +94,7 @@
       JSON.stringify({ categories: data.categories, sections: data.sections })
     );
     localStorage.setItem(PENDING_KEY, '1');
+    localStorage.setItem('infinity_normativa_base', app.getBaseVersion());
     scheduleAutoPublish();
   }
 

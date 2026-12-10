@@ -368,8 +368,13 @@
           num: '3',
           title: 'Negociación de Secuestros',
           paragraphs: [
-            'Se puede solicitar como máximo $500.000 limpios o $700.000 sucios por el oficial. También se puede negociar una huida libre y la integridad del vehículo para todas las personas involucradas. Se puede secuestrar a un máximo de 2 oficiales.',
+            'El pago máximo que se puede solicitar por cada oficial secuestrado depende de su rango (ver montos abajo). También se puede negociar una huida libre y la integridad del vehículo para todas las personas involucradas. Se puede secuestrar a un máximo de 2 oficiales.',
             'Debe ser un rol planeado y contar con bitácora previa. Se requieren al menos 15 policías disponibles. En armamento se permite arma de alto calibre o bajo calibre. Todo cambio de participantes o calibre debe informarse por /entorno.'
+          ],
+          bullets: [
+            'Rango bajo: máximo $100.000 por oficial.',
+            'Rango medio: máximo $300.000 por oficial.',
+            'Alto mando: máximo $500.000 por oficial.'
           ],
           callouts: [
             {

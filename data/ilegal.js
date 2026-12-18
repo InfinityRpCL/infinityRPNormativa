@@ -184,6 +184,64 @@
       ]
     },
     {
+      id: 'guerras-bandas',
+      category: 'ilegal',
+      emoji: '⚔️',
+      title: 'Guerras entre Bandas',
+      lead: 'Participación, apoyos, PK e intervención policial en guerras entre organizaciones delictuales.',
+      items: [
+        {
+          id: 'gb-1',
+          num: '1',
+          title: 'Participación y Apoyos',
+          paragraphs: [
+            'Las guerras entre organizaciones delictuales no tendrán un límite establecido de integrantes ni de apoyos. Cada organización podrá solicitar refuerzos durante el enfrentamiento, siempre que estos se incorporen de manera coherente y respetando el desarrollo del rol.'
+          ]
+        },
+        {
+          id: 'gb-2',
+          num: '2',
+          title: 'Prohibición de Retirarse para Curarse',
+          paragraphs: [
+            'Queda estrictamente prohibido abandonar un enfrentamiento para dirigirse al SAMU con la finalidad de recuperar la vida y posteriormente regresar a la guerra. Cualquier jugador sorprendido realizando esta práctica será sancionado por incumplimiento de la normativa.'
+          ]
+        },
+        {
+          id: 'gb-3',
+          num: '3',
+          title: 'Respeto al PK',
+          paragraphs: [
+            'Todo jugador que resulte abatido deberá respetar el PK correspondiente y permanecer fuera del enfrentamiento. Si transcurridos los 10 minutos correspondientes reaparece, no podrá regresar al rol ni reincorporarse a la guerra de la que fue abatido. El incumplimiento de esta norma será motivo de sanción administrativa.'
+          ]
+        },
+        {
+          id: 'gb-4',
+          num: '4',
+          title: 'Intervención de las Fuerzas Policiales',
+          paragraphs: [
+            'El LSPD y Sheriff no podrán intervenir en guerras entre bandas que se desarrollen dentro de la ciudad o en la zona norte del mapa. Su intervención estará permitida exclusivamente cuando los enfrentamientos se desarrollen dentro de las Zonas Rojas (ZR), respetando siempre las condiciones y procedimientos establecidos para dichas zonas.'
+          ]
+        },
+        {
+          id: 'gb-5',
+          num: '5',
+          title: 'Responsabilidad de los Participantes',
+          paragraphs: [
+            'Todos los integrantes y apoyos involucrados deberán respetar el desarrollo del enfrentamiento, las normas de PK y las disposiciones generales del servidor. El desconocimiento de estas reglas no exime de posibles sanciones.'
+          ],
+          callouts: [
+            {
+              type: 'danger',
+              title: 'Importante',
+              paragraphs: [
+                'Las guerras entre bandas deben desarrollarse bajo un contexto de rol coherente. Tener libertad para solicitar apoyos no significa tener permitido abusar de mecánicas del servidor, evadir consecuencias o reincorporarse a enfrentamientos después de haber sido abatido.'
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: 'robos-asaltos',
       category: 'ilegal',
       emoji: '🔫',

@@ -212,10 +212,9 @@
               ]
             },
             {
-              title: 'Victoria de la organización — Plazo de captura',
+              title: 'Victoria de la organización — Eliminación de la investigación',
               paragraphs: [
-                'Si la organización delictual resulta vencedora, la investigación no quedará anulada de forma inmediata.',
-                'LSPD dispondrá de un plazo máximo de siete (7) días para localizar a los integrantes de la organización y efectuar su traslado a la prisión federal. Transcurrido dicho plazo sin haberlo conseguido, la investigación relacionada con dichos integrantes quedará sin efecto y deberá ser eliminada.'
+                'Si la organización delictual resulta vencedora, la investigación quedará sin efecto y toda la información recopilada sobre sus integrantes deberá ser eliminada. LSPD no podrá utilizar dicha información en futuros procedimientos.'
               ]
             }
           ]

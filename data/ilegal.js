@@ -87,6 +87,22 @@
               paragraphs: ['El cateo y robo únicamente estarán permitidos entre organizaciones delictuales, siempre que exista un contexto de rol válido y se respeten las demás normativas del servidor.']
             }
           ]
+        },
+        {
+          id: 'ilegal-8',
+          num: '8',
+          title: 'Allanamientos Policiales',
+          paragraphs: [
+            'Antes de realizar un allanamiento, la facción policial deberá entregar a la Administración un documento con toda la información de la investigación de forma completa, incluyendo bitácoras y evidencias. El allanamiento solo podrá llevarse a cabo una vez que la Administración lo haya revisado y autorizado; de lo contrario, será considerado inválido.',
+            'Si la organización delictual resulta derrotada, se aplicará CK colectivo a todos sus integrantes y la organización quedará oficialmente disuelta. Si la organización resulta vencedora, la investigación quedará sin efecto y la información recopilada sobre sus integrantes será eliminada.'
+          ],
+          callouts: [
+            {
+              type: 'info',
+              title: 'Más información',
+              paragraphs: ['El procedimiento completo está en Facciones Legales & Civiles → Infiltración de Funcionarios LSPD, regla 8 (Resultado del Operativo).']
+            }
+          ]
         }
       ]
     },

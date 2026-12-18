@@ -115,6 +115,22 @@
             'Se permite "CLAVE ROBERT" y se deberán realizar 3 advertencias obligatorias al conductor para que detenga su vehículo. Si continúa la fuga, se podrá autorizar la Clave Robert.',
             'Se permite disparar exclusivamente a los neumáticos para inhabilitar el vehículo y finalizar la persecución, siempre que no se ponga en riesgo desproporcionado a civiles o terceros.'
           ]
+        },
+        {
+          id: 'pol-13',
+          num: '13',
+          title: 'Allanamientos',
+          paragraphs: [
+            'Antes de realizar un allanamiento, la facción policial deberá entregar a la Administración un documento con toda la información de la investigación de forma completa, incluyendo bitácoras y evidencias. El allanamiento solo podrá llevarse a cabo una vez que la Administración lo haya revisado y autorizado; de lo contrario, será considerado inválido.',
+            'Si la organización delictual resulta derrotada, se aplicará CK colectivo a todos sus integrantes y la organización quedará oficialmente disuelta. Si la organización resulta vencedora, la investigación quedará sin efecto y la información recopilada sobre sus integrantes será eliminada.'
+          ],
+          callouts: [
+            {
+              type: 'info',
+              title: 'Más información',
+              paragraphs: ['El procedimiento completo está en Infiltración de Funcionarios LSPD, regla 8 (Resultado del Operativo).']
+            }
+          ]
         }
       ]
     },

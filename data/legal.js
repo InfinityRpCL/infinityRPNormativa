@@ -194,18 +194,21 @@
           id: 'inf-8',
           num: '8',
           title: 'Resultado del Operativo',
+          paragraphs: [
+            'Una vez concluida la investigación, el operativo final entre LSPD y la organización delictual investigada tendrá las siguientes consecuencias según su resultado:'
+          ],
           subsections: [
             {
-              title: 'Si pierde la OD — CK colectivo',
+              title: 'Derrota de la organización — CK colectivo',
               paragraphs: [
-                'Se aplica CK a toda la organización y se cierra oficialmente.'
+                'Si la organización delictual resulta derrotada, se aplicará CK a la totalidad de sus integrantes y la organización quedará oficialmente disuelta.'
               ]
             },
             {
-              title: 'Si gana la OD',
+              title: 'Victoria de la organización — Plazo de captura',
               paragraphs: [
-                'La investigación no desaparece inmediatamente.',
-                'LSPD tiene un plazo máximo de una semana para localizar a los integrantes y trasladarlos a Federal. Si no lo consigue, la investigación relacionada con ellos se elimina.'
+                'Si la organización delictual resulta vencedora, la investigación no quedará anulada de forma inmediata.',
+                'LSPD dispondrá de un plazo máximo de siete (7) días para localizar a los integrantes de la organización y efectuar su traslado a la prisión federal. Transcurrido dicho plazo sin haberlo conseguido, la investigación relacionada con dichos integrantes quedará sin efecto y deberá ser eliminada.'
               ]
             }
           ]

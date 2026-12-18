@@ -189,6 +189,26 @@
               ]
             }
           ]
+        },
+        {
+          id: 'inf-8',
+          num: '8',
+          title: 'Resultado del Operativo',
+          subsections: [
+            {
+              title: 'Si pierde la OD — CK colectivo',
+              paragraphs: [
+                'Se aplica CK a toda la organización y se cierra oficialmente.'
+              ]
+            },
+            {
+              title: 'Si gana la OD',
+              paragraphs: [
+                'La investigación no desaparece inmediatamente.',
+                'LSPD tiene un plazo máximo de una semana para localizar a los integrantes y trasladarlos a Federal. Si no lo consigue, la investigación relacionada con ellos se elimina.'
+              ]
+            }
+          ]
         }
       ]
     },

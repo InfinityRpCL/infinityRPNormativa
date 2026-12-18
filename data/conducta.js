@@ -121,7 +121,8 @@
           title: 'F8 Quit',
           paragraphs: [
             'Se considera F8 Quit cuando un usuario abandona intencionalmente el servidor mediante la consola F8 o cualquier otro método para desconectarse durante una situación de rol activa, sin autorización previa de Staff.',
-            'Esta conducta se considera una falta grave, ya que interrumpe el rol y puede utilizarse para evitar consecuencias.'
+            'Esta conducta se considera una falta grave, ya que interrumpe el rol y puede utilizarse para evitar consecuencias.',
+            'El usuario que realice F8 Quit quedará fuera del rol automáticamente y no podrá reincorporarse a la situación en curso.'
           ],
           callouts: [
             {
@@ -138,44 +139,42 @@
         {
           id: 'desc-timeout',
           num: '🟠',
-          tag: '15 min límite',
+          tag: 'Fuera del rol',
           title: 'Time Out',
           paragraphs: [
             'Se considera Time Out cuando un usuario pierde la conexión con el servidor debido a problemas de red o conexión mientras participa en una situación de rol.'
           ],
           bullets: [
-            'El usuario tendrá un máximo de 15 minutos para regresar al servidor.',
-            'Si se encontraba abatido o muerto, deberá reincorporarse para continuar o resolver el rol pendiente, según corresponda.',
-            'Si no puede regresar dentro del plazo, deberá informar y justificar lo sucedido mediante un ticket o contacto con Staff.',
+            'El usuario quedará fuera del rol automáticamente. No se le esperará y el rol continuará sin él.',
+            'Al regresar al servidor no podrá reincorporarse a la situación en curso.',
             'La Administración podrá solicitar pruebas para verificar que la desconexión fue involuntaria.'
           ],
           callouts: [
             {
               type: 'important',
               title: 'Sanción',
-              paragraphs: ['Si el usuario no regresa dentro del plazo establecido y no presenta una justificación válida, la desconexión podrá considerarse evasión de rol y sancionarse con 5 días de baneo.']
+              paragraphs: ['Si se determina que la desconexión fue intencional para evadir el rol, se considerará F8 Quit y se sancionará como tal.']
             }
           ]
         },
         {
           id: 'desc-crasheo',
           num: '🔵',
-          tag: '15 min límite',
+          tag: 'Fuera del rol',
           title: 'Crasheo',
           paragraphs: [
             'Se considera Crasheo cuando el juego se cierra inesperadamente por errores del cliente, conflictos entre recursos, problemas de hardware u otras fallas técnicas ajenas a la voluntad del usuario.'
           ],
           bullets: [
-            'El usuario tendrá un máximo de 15 minutos para regresar al servidor.',
-            'Si se encontraba abatido o muerto, deberá reincorporarse para resolver el rol pendiente.',
-            'Si no puede regresar dentro del plazo, deberá informar a Staff y presentar una justificación razonable.',
+            'El usuario quedará fuera del rol automáticamente. No se le esperará y el rol continuará sin él.',
+            'Al regresar al servidor no podrá reincorporarse a la situación en curso.',
             'Staff podrá solicitar pruebas o revisar los antecedentes para determinar si se trató de una falla real o de una desconexión intencional.'
           ],
           callouts: [
             {
               type: 'important',
               title: 'Sanción',
-              paragraphs: ['Cuando no exista una justificación válida, el caso podrá considerarse evasión de rol y sancionarse con 5 días de baneo.']
+              paragraphs: ['Si se determina que el crasheo fue provocado intencionalmente para evadir el rol, se considerará F8 Quit y se sancionará como tal.']
             }
           ]
         },
@@ -184,7 +183,7 @@
           num: '⚠️',
           title: 'Consideraciones Importantes',
           bullets: [
-            'Si un usuario se desconecta estando con vida y participando en un rol activo, al regresar quedará excluido de esa situación. No podrá reincorporarse para alterar su desarrollo o resultado.',
+            'Todo usuario que se desconecte durante un rol activo, ya sea por F8 Quit, Time Out o Crasheo, quedará fuera del rol automáticamente. Al regresar no podrá reincorporarse para alterar su desarrollo o resultado.',
             'Las consecuencias de la situación serán determinadas por Staff según los antecedentes y las circunstancias.',
             'Las desconexiones no justifican automáticamente la interrupción de un rol ni eximen al usuario de sus responsabilidades.',
             'Toda situación será evaluada por Staff para diferenciar una falla técnica real de una desconexión intencional.',

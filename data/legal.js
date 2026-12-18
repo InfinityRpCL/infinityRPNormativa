@@ -195,9 +195,16 @@
           num: '8',
           title: 'Resultado del Operativo',
           paragraphs: [
-            'Una vez concluida la investigación, el operativo final entre LSPD y la organización delictual investigada tendrá las siguientes consecuencias según su resultado:'
+            'Una vez concluida la investigación, el operativo final entre LSPD y la organización delictual investigada deberá cumplir los siguientes requisitos y tendrá las consecuencias indicadas según su resultado:'
           ],
           subsections: [
+            {
+              title: 'Requisitos previos — Autorización del allanamiento',
+              paragraphs: [
+                'Antes de realizar el operativo, la facción deberá entregar a la Administración un documento con toda la información de la investigación de forma completa, incluyendo las bitácoras y evidencias recopiladas.',
+                'El allanamiento solo podrá llevarse a cabo una vez que la Administración lo haya revisado y autorizado. Todo operativo realizado sin esta autorización será considerado inválido.'
+              ]
+            },
             {
               title: 'Derrota de la organización — CK colectivo',
               paragraphs: [

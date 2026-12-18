@@ -27,7 +27,7 @@
           num: '2',
           title: 'Enfrentamientos y Vestimenta',
           paragraphs: [
-            'Los enfrentamientos están limitados a un máximo de dos bandas (salvo en Zona Roja, ver Zonas Rojas, regla 4). Una tercera no puede intervenir, salvo la excepción de integrantes de distintas bandas atacados juntos dentro del mismo vehículo o rol, quienes podrán solicitar apoyo a sus organizaciones.',
+            'Los enfrentamientos están limitados a un máximo de dos bandas (salvo en Zona Roja, ver Zonas Rojas y Naranjas, regla 4). Una tercera no puede intervenir, salvo la excepción de integrantes de distintas bandas atacados juntos dentro del mismo vehículo o rol, quienes podrán solicitar apoyo a sus organizaciones.',
             'Las personas que no pertenezcan a una organización solo podrán robar de a dos y no deben utilizar vestimenta del mismo color. Los accesorios relacionados con armas en la vestimenta serán considerados ilegales y podrán motivar una detención.'
           ]
         },
@@ -94,8 +94,8 @@
       id: 'zonas-rojas',
       category: 'ilegal',
       emoji: '🔴',
-      title: 'Zonas Rojas',
-      lead: 'Reglas especiales para ingresar, permanecer y retirarse de este sector de alto riesgo.',
+      title: 'Zonas Rojas y Naranjas',
+      lead: 'Reglas especiales para ingresar, permanecer y retirarse de las Zonas Rojas (ZR) y de las Zonas Naranjas, puntos de recolección.',
       items: [
         {
           id: 'zr-1',
@@ -167,6 +167,18 @@
                 'La intervención de otras bandas y la llegada de refuerzos no eximen a ningún jugador de respetar las normas de PK.'
               ]
             }
+          ]
+        },
+        {
+          id: 'zr-5',
+          num: '5',
+          title: 'Zonas Naranjas — Puntos de Recolección',
+          paragraphs: [
+            'Además de las Zonas Rojas, existen las Zonas Naranjas, que corresponden a los puntos de recolección. Para ingresar a una Zona Naranja se debe enviar el /entorno correspondiente.'
+          ],
+          bullets: [
+            'A diferencia de las Zonas Rojas, las Zonas Naranjas no están marcadas con un círculo rojo alrededor.',
+            'A diferencia de las Zonas Rojas, en una Zona Naranja sí está permitido huir.'
           ]
         }
       ]

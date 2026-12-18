@@ -119,6 +119,80 @@
       ]
     },
     {
+      id: 'infiltracion-lspd',
+      category: 'legal',
+      emoji: '♟️',
+      title: 'Infiltración de Funcionarios LSPD',
+      lead: 'Condiciones para que funcionarios del LSPD se infiltren en organizaciones delictuales: bitácoras, evidencias, veracidad y riesgo de CK.',
+      items: [
+        {
+          id: 'inf-1',
+          num: '1',
+          title: 'Autorización de Infiltración',
+          paragraphs: [
+            'Se permite que funcionarios pertenecientes al LSPD se infiltren en cualquier organización delictual, independientemente de su estructura o actividad, siempre que exista un desarrollo de rol coherente y justificado.'
+          ]
+        },
+        {
+          id: 'inf-2',
+          num: '2',
+          title: 'Riesgo de Descubrimiento',
+          paragraphs: [
+            'En caso de que el infiltrado sea descubierto por los integrantes de la organización, estos tendrán la facultad de realizarle un CK (Character Kill), siempre que el descubrimiento esté debidamente respaldado por el desarrollo del rol y no por información OOC.'
+          ]
+        },
+        {
+          id: 'inf-3',
+          num: '3',
+          title: 'Bitácoras Obligatorias',
+          paragraphs: [
+            'Todo funcionario infiltrado deberá mantener una bitácora detallada y actualizada de sus actividades, interacciones y avances dentro de la organización. Esta deberá contener información clara, cronológica y verificable sobre los antecedentes obtenidos.'
+          ]
+        },
+        {
+          id: 'inf-4',
+          num: '4',
+          title: 'Respaldo de Información',
+          paragraphs: [
+            'Cada infiltración deberá contar con evidencias que respalden la información recopilada. Se aceptarán documentos PDF, registros audiovisuales, fotografías, capturas de pantalla y cualquier otro material que permita acreditar el desarrollo de la investigación.'
+          ]
+        },
+        {
+          id: 'inf-5',
+          num: '5',
+          title: 'Veracidad de la Información',
+          paragraphs: [
+            'Toda información presentada deberá ser obtenida exclusivamente mediante el desarrollo del rol. Queda estrictamente prohibido inventar antecedentes, manipular evidencias o utilizar información obtenida de manera OOC.'
+          ]
+        },
+        {
+          id: 'inf-6',
+          num: '6',
+          title: 'Responsabilidad del Funcionario',
+          paragraphs: [
+            'El funcionario infiltrado será responsable de mantener sus registros y evidencias disponibles para su revisión por parte de la Jefatura correspondiente y la Administración, cuando sea solicitado.'
+          ]
+        },
+        {
+          id: 'inf-7',
+          num: '7',
+          title: 'Validez de la Infiltración',
+          paragraphs: [
+            'Una infiltración sin bitácoras, sin evidencias suficientes o sin un desarrollo de rol coherente podrá ser considerada inválida por la Administración, pudiendo aplicarse las sanciones correspondientes.'
+          ],
+          callouts: [
+            {
+              type: 'danger',
+              title: 'Importante',
+              paragraphs: [
+                'La infiltración implica asumir riesgos reales dentro del rol. El funcionario deberá comprender que, si su identidad es descubierta mediante medios válidos de rol, su personaje podrá enfrentar las consecuencias correspondientes, incluyendo la pérdida definitiva de su personaje (CK).'
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: 'civiles',
       category: 'legal',
       emoji: '👤',
